@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Wpisz kod</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    #info {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: darkblue;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h2>Podaj kod dostępu:</h2>
+  <input type="text" id="kod" placeholder="Wpisz kod">
+  <button onclick="sprawdzKod()">Sprawdź</button>
+
+  <div id="info"></div>
+
+  <script>
+    function sprawdzKod() {
+      const kod = document.getElementById("kod").value;
+      const poprawnyKod = "1234"; // ← tutaj ustaw swój kod
+
+      if (kod === poprawnyKod) {
+        document.getElementById("info").innerHTML = 
+          "📅 Czwartek 18.09.2025<br>🕕 Godz. 18:00";
+      } else {
+        document.getElementById("info").innerHTML = `
+          <span class="error">❌ Zły kod!</span><br>
+          <button onclick="sprobujPonownie()">Spróbuj ponownie</button>
+        `;
+      }
+    }
+
+    function sprobujPonownie() {
+      document.getElementById("kod").value = "";
+      document.getElementById("info").innerHTML = "";
+      document.getElementById("kod").focus();
+    }
+  </script>
+</body>
+</html>
